@@ -121,8 +121,13 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
             print(f"✅ Модель: {model_name}")
             break
         except Exception as e:
-            print(f"❌ {model_name}: {e}")
-            continue
+            error_str = str(e)
+            print(f"❌ {model_name}: {error_str}")
+            if "429" in error_str or "404" in error_str or "RESOURCE_EXHAUSTED" in error_str or "NOT_FOUND" in error_str:
+                continue  # пробуем следующую
+            else:
+                await update.message.reply_text(f"❌ Ошибка: {e}")
+                return
 
     if response is None:
         await update.message.reply_text("❌ Все модели недоступны, попробуй через час.")
