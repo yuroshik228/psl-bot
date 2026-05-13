@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import io
 from PIL import Image, ImageDraw, ImageFont
@@ -6,8 +7,8 @@ from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
 from google import genai
 
-TELEGRAM_TOKEN = "8982023188:AAEo7_onjDdGnZPv1t5-T9hsTCxI37c2zFQ"  # от @BotFather
-GEMINI_KEY = "AIzaSyC-HLJG9IJXOb7rOsi8oqlUrehGNiy4HYI"       # от aistudio.google.com
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+GEMINI_KEY = os.getenv("GEMINI_KEY")
 
 client = genai.Client(api_key=GEMINI_KEY)
 
